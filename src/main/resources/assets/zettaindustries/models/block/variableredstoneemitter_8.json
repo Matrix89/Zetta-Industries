@@ -1,0 +1,6 @@
+{
+  "parent": "zettaindustries:block/variableredstoneemitter",
+  "textures": {
+    "up": "zettaindustries:block/vre/redstone_emitter_8"
+  }
+}

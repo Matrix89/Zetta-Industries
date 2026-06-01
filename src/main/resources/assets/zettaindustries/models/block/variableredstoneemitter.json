@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "zettaindustries:block/vre/redstone_emitter_bottom",
+    "up": "zettaindustries:block/vre/redstone_emitter_0",
+    "north": "zettaindustries:block/vre/redstone_emitter_side",
+    "east": "zettaindustries:block/vre/redstone_emitter_side",
+    "south": "zettaindustries:block/vre/redstone_emitter_side",
+    "west": "zettaindustries:block/vre/redstone_emitter_side",
+    "particle": "zettaindustries:block/vre/redstone_emitter_side"
+  }
+}

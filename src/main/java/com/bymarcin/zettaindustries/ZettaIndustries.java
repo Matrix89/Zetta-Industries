@@ -1,5 +1,8 @@
 package com.bymarcin.zettaindustries;
 
+import com.bymarcin.zettaindustries.registry.ZettaBlocks;
+import com.bymarcin.zettaindustries.registry.ZettaCreativeTabs;
+import com.bymarcin.zettaindustries.registry.ZettaItems;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -11,6 +14,10 @@ public final class ZettaIndustries {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ZettaIndustries(IEventBus modBus) {
-        LOGGER.info("Loaded empty Zetta Industries NeoForge port shell");
+        ZettaBlocks.BLOCKS.register(modBus);
+        ZettaItems.ITEMS.register(modBus);
+        ZettaCreativeTabs.CREATIVE_MODE_TABS.register(modBus);
+
+        LOGGER.info("Loaded Zetta Industries NeoForge port shell");
     }
 }

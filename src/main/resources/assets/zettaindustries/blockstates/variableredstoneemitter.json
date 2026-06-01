@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "strength=0": {
+      "model": "zettaindustries:block/variableredstoneemitter"
+    },
+    "strength=1": {
+      "model": "zettaindustries:block/variableredstoneemitter_1"
+    },
+    "strength=2": {
+      "model": "zettaindustries:block/variableredstoneemitter_2"
+    },
+    "strength=3": {
+      "model": "zettaindustries:block/variableredstoneemitter_3"
+    },
+    "strength=4": {
+      "model": "zettaindustries:block/variableredstoneemitter_4"
+    },
+    "strength=5": {
+      "model": "zettaindustries:block/variableredstoneemitter_5"
+    },
+    "strength=6": {
+      "model": "zettaindustries:block/variableredstoneemitter_6"
+    },
+    "strength=7": {
+      "model": "zettaindustries:block/variableredstoneemitter_7"
+    },
+    "strength=8": {
+      "model": "zettaindustries:block/variableredstoneemitter_8"
+    },
+    "strength=9": {
+      "model": "zettaindustries:block/variableredstoneemitter_9"
+    },
+    "strength=10": {
+      "model": "zettaindustries:block/variableredstoneemitter_10"
+    },
+    "strength=11": {
+      "model": "zettaindustries:block/variableredstoneemitter_11"
+    },
+    "strength=12": {
+      "model": "zettaindustries:block/variableredstoneemitter_12"
+    },
+    "strength=13": {
+      "model": "zettaindustries:block/variableredstoneemitter_13"
+    },
+    "strength=14": {
+      "model": "zettaindustries:block/variableredstoneemitter_14"
+    },
+    "strength=15": {
+      "model": "zettaindustries:block/variableredstoneemitter_15"
+    }
+  }
+}
