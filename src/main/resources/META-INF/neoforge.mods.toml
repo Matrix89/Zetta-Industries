@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="Zlib"
+
+[[mods]]
+modId="zettaindustries"
+version="1.4.0-neoforge-empty"
+displayName="Zetta Industries"
+authors="marcin212"
+credits="Acerixx, Alucard87pl, Axoji, Barlots"
+description='''
+Empty NeoForge 1.21.1 port shell. Legacy content is intentionally disabled while the port is rebuilt feature-by-feature.
+'''
+
+[[dependencies.zettaindustries]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.180,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.zettaindustries]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
