@@ -1,5 +1,6 @@
 package com.bymarcin.zettaindustries;
 
+import com.bymarcin.zettaindustries.battery.BatteryModule;
 import com.bymarcin.zettaindustries.registry.ZettaBlocks;
 import com.bymarcin.zettaindustries.registry.ZettaCreativeTabs;
 import com.bymarcin.zettaindustries.registry.ZettaItems;
@@ -16,6 +17,7 @@ public final class ZettaIndustries {
     public ZettaIndustries(IEventBus modBus) {
         ZettaBlocks.BLOCKS.register(modBus);
         ZettaItems.ITEMS.register(modBus);
+        BatteryModule.register(modBus);
         ZettaCreativeTabs.CREATIVE_MODE_TABS.register(modBus);
 
         LOGGER.info("Loaded Zetta Industries NeoForge port shell");

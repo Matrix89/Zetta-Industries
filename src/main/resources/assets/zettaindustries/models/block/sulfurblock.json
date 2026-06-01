@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "zettaindustries:block/battery/sulfur_block",
+    "bottom": "zettaindustries:block/battery/sulfur_block",
+    "top": "zettaindustries:block/battery/sulfur_block_top"
+  }
+}
