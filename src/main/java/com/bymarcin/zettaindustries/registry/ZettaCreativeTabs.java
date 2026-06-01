@@ -5,7 +5,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -19,7 +18,7 @@ public final class ZettaCreativeTabs {
             "main",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.zettaindustries.main"))
-                    .icon(() -> new ItemStack(Items.REDSTONE_TORCH))
+                    .icon(() -> new ItemStack(ZettaItems.LOGO.get()))
                     .displayItems((parameters, output) -> output.accept(ZettaItems.VARIABLE_REDSTONE_EMITTER.get()))
                     .build()
     );
