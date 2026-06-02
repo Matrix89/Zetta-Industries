@@ -15,6 +15,16 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = 'https://cursemaven.com/'
+            }
+        }
+        filter {
+            includeGroup 'curse.maven'
+        }
+    }
 }
 
 sourceSets.main.resources {
@@ -60,6 +70,7 @@ configurations {
 }
 
 dependencies {
+    implementation 'curse.maven:immersive-engineering-231951:6733669'
 }
 
 tasks.withType(JavaCompile).configureEach {
