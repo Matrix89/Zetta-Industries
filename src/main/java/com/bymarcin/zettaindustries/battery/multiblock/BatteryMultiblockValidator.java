@@ -1,6 +1,6 @@
 package com.bymarcin.zettaindustries.battery.multiblock;
 
-import com.bymarcin.zettaindustries.battery.BatteryFluids;
+import com.bymarcin.zettaindustries.battery.BatteryElectrolytes;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryElectrodeBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartPosition;
@@ -81,7 +81,7 @@ public final class BatteryMultiblockValidator {
 
             if (position == BatteryPartPosition.INTERIOR) {
                 validateInterior(level, pos);
-                if (isElectrolyteSource(level, pos)) electrolytes++;
+                if (BatteryElectrolytes.getElectrolyteValue(level, pos) > 0L) electrolytes++;
             } else {
                 throw new BatteryValidationException(format(pos, "Missing battery part in the battery exterior"));
             }
@@ -135,11 +135,6 @@ public final class BatteryMultiblockValidator {
         }
 
         throw new BatteryValidationException(format(pos, "Unrecognized block, not valid for the battery's interior"));
-    }
-
-    private static boolean isElectrolyteSource(Level level, BlockPos pos) {
-        FluidState fluidState = level.getFluidState(pos);
-        return fluidState.isSourceOfType(BatteryFluids.SULFUROUS_ACID.get());
     }
 
     private static void validateElectrodeColumns(Level level, BatteryBounds bounds) throws BatteryValidationException {

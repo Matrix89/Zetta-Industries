@@ -1,9 +1,12 @@
 package com.bymarcin.zettaindustries.battery.multiblock;
 
+import com.bymarcin.zettaindustries.battery.BatteryElectrolytes;
 import com.bymarcin.zettaindustries.battery.block.BatteryControllerBlock;
 import com.bymarcin.zettaindustries.battery.block.BatteryGlassBlock;
 import com.bymarcin.zettaindustries.battery.block.BatteryWallBlock;
+import com.bymarcin.zettaindustries.battery.blockentity.BatteryControllerBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartBlockEntity;
+import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartPosition;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartRole;
 import java.util.Comparator;
 import net.minecraft.core.BlockPos;
@@ -55,6 +58,9 @@ public final class BatteryMultiblock {
             part.setAssembled(true);
             updateAssembledVisual(level, part);
         }
+        if (!level.isClientSide) {
+            controller().setCapacity(recalculateCapacity(level));
+        }
     }
 
     public void disassemble(Level level) {
@@ -83,6 +89,26 @@ public final class BatteryMultiblock {
         } else if (part.getRole() == BatteryPartRole.WALL) {
             setBlockState(level, part, part.getBlockState().setValue(BatteryWallBlock.SIDE, BatteryWallBlock.CasingShape.CASING_METADATA_BASE));
         }
+    }
+
+    public long recalculateCapacity(Level level) {
+        long capacity = 0L;
+        for (BlockPos mutablePos : BlockPos.betweenClosed(bounds.min(), bounds.max())) {
+            BlockPos pos = mutablePos.immutable();
+            if (bounds.classify(pos) == BatteryPartPosition.INTERIOR) {
+                capacity = Math.addExact(capacity, BatteryElectrolytes.getElectrolyteValue(level, pos));
+            }
+        }
+        return capacity;
+    }
+
+    private BatteryControllerBlockEntity controller() {
+        for (BatteryPartBlockEntity part : parts.blockEntities()) {
+            if (part instanceof BatteryControllerBlockEntity controller) {
+                return controller;
+            }
+        }
+        throw new IllegalStateException("Assembled Big Battery has no controller");
     }
 
     private int glassConnections(BlockPos pos) {

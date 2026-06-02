@@ -4,6 +4,9 @@ import com.bymarcin.zettaindustries.ZettaIndustries;
 import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -13,14 +16,29 @@ public final class BatteryModule {
     private BatteryModule() {
     }
 
-    public static void register(IEventBus modBus) {
+    public static void register(IEventBus modBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.COMMON, BatteryConfig.SPEC);
         BatteryBlocks.BLOCKS.register(modBus);
         BatteryItems.ITEMS.register(modBus);
         BatteryBlockEntities.BLOCK_ENTITY_TYPES.register(modBus);
         BatteryFluids.FLUID_TYPES.register(modBus);
         BatteryFluids.FLUIDS.register(modBus);
+        modBus.addListener(BatteryModule::onConfigLoaded);
+        modBus.addListener(BatteryModule::onConfigReloaded);
         modBus.addListener(BatteryModule::registerClientExtensions);
         modBus.addListener(BatteryModule::registerItemColors);
+    }
+
+    private static void onConfigLoaded(ModConfigEvent.Loading event) {
+        if (event.getConfig().getSpec() == BatteryConfig.SPEC) {
+            BatteryElectrolytes.reloadFromConfig();
+        }
+    }
+
+    private static void onConfigReloaded(ModConfigEvent.Reloading event) {
+        if (event.getConfig().getSpec() == BatteryConfig.SPEC) {
+            BatteryElectrolytes.reloadFromConfig();
+        }
     }
 
     private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
