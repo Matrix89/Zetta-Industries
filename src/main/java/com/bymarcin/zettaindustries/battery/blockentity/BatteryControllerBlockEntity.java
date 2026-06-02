@@ -47,6 +47,30 @@ public class BatteryControllerBlockEntity extends BatteryPartBlockEntity {
         setChanged();
     }
 
+    public int receiveEnergy(int maxReceive, int transferLimit, boolean simulate) {
+        int received = clampToInt(Math.min(Math.min(maxReceive, transferLimit), capacity - storedEnergy));
+        if (received > 0 && !simulate) {
+            setStoredEnergy(storedEnergy + received);
+        }
+        return received;
+    }
+
+    public int extractEnergy(int maxExtract, int transferLimit, boolean simulate) {
+        int extracted = clampToInt(Math.min(Math.min(maxExtract, transferLimit), storedEnergy));
+        if (extracted > 0 && !simulate) {
+            setStoredEnergy(storedEnergy - extracted);
+        }
+        return extracted;
+    }
+
+    public int getEnergyStoredForCapability() {
+        return clampToInt(storedEnergy);
+    }
+
+    public int getMaxEnergyStoredForCapability() {
+        return clampToInt(capacity);
+    }
+
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
@@ -59,5 +83,12 @@ public class BatteryControllerBlockEntity extends BatteryPartBlockEntity {
         super.saveAdditional(tag, registries);
         tag.putLong(TAG_CAPACITY, capacity);
         tag.putLong(TAG_STORED_ENERGY, storedEnergy);
+    }
+
+    private static int clampToInt(long value) {
+        if (value <= 0L) {
+            return 0;
+        }
+        return value >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) value;
     }
 }

@@ -8,6 +8,7 @@ import com.bymarcin.zettaindustries.battery.blockentity.BatteryControllerBlockEn
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartPosition;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartRole;
+import com.bymarcin.zettaindustries.battery.blockentity.BatteryPowerTapBlockEntity;
 import java.util.Comparator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -57,6 +58,9 @@ public final class BatteryMultiblock {
             part.clearLastValidationError();
             part.setAssembled(true);
             updateAssembledVisual(level, part);
+            if (!level.isClientSide && part instanceof BatteryPowerTapBlockEntity powerTap) {
+                powerTap.recalculateTransferMax(level);
+            }
         }
         if (!level.isClientSide) {
             controller().setCapacity(recalculateCapacity(level));
@@ -102,7 +106,7 @@ public final class BatteryMultiblock {
         return capacity;
     }
 
-    private BatteryControllerBlockEntity controller() {
+    public BatteryControllerBlockEntity controller() {
         for (BatteryPartBlockEntity part : parts.blockEntities()) {
             if (part instanceof BatteryControllerBlockEntity controller) {
                 return controller;

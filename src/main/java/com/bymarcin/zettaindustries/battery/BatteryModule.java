@@ -7,6 +7,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -25,6 +27,7 @@ public final class BatteryModule {
         BatteryFluids.FLUIDS.register(modBus);
         modBus.addListener(BatteryModule::onConfigLoaded);
         modBus.addListener(BatteryModule::onConfigReloaded);
+        modBus.addListener(BatteryModule::registerCapabilities);
         modBus.addListener(BatteryModule::registerClientExtensions);
         modBus.addListener(BatteryModule::registerItemColors);
     }
@@ -39,6 +42,14 @@ public final class BatteryModule {
         if (event.getConfig().getSpec() == BatteryConfig.SPEC) {
             BatteryElectrolytes.reloadFromConfig();
         }
+    }
+
+    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                BatteryBlockEntities.BATTERY_POWER_TAP.get(),
+                (powerTap, side) -> powerTap.getEnergyStorage(side)
+        );
     }
 
     private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
