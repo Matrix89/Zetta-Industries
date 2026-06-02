@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "io=0": {
       "model": "zettaindustries:block/batterypowertap"
+    },
+    "io=1": {
+      "model": "zettaindustries:block/batterypowertap_output"
     }
   }
 }

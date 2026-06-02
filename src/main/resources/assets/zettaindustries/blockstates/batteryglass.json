@@ -1,7 +1,20 @@
 {
   "variants": {
-    "": {
-      "model": "zettaindustries:block/batteryglass"
-    }
+    "connections=0": { "model": "zettaindustries:block/batteryglass" },
+    "connections=1": { "model": "zettaindustries:block/batteryglass_1" },
+    "connections=2": { "model": "zettaindustries:block/batteryglass_2" },
+    "connections=3": { "model": "zettaindustries:block/batteryglass_3" },
+    "connections=4": { "model": "zettaindustries:block/batteryglass_4" },
+    "connections=5": { "model": "zettaindustries:block/batteryglass_5" },
+    "connections=6": { "model": "zettaindustries:block/batteryglass_6" },
+    "connections=7": { "model": "zettaindustries:block/batteryglass_7" },
+    "connections=8": { "model": "zettaindustries:block/batteryglass_8" },
+    "connections=9": { "model": "zettaindustries:block/batteryglass_9" },
+    "connections=10": { "model": "zettaindustries:block/batteryglass_10" },
+    "connections=11": { "model": "zettaindustries:block/batteryglass_11" },
+    "connections=12": { "model": "zettaindustries:block/batteryglass_12" },
+    "connections=13": { "model": "zettaindustries:block/batteryglass_13" },
+    "connections=14": { "model": "zettaindustries:block/batteryglass_14" },
+    "connections=15": { "model": "zettaindustries:block/batteryglass_15" }
   }
 }

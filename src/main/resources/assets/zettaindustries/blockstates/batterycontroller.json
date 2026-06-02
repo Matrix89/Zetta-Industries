@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "on_off=false": {
       "model": "zettaindustries:block/batterycontroller"
+    },
+    "on_off=true": {
+      "model": "zettaindustries:block/batterycontroller_on"
     }
   }
 }

@@ -53,7 +53,7 @@ public final class BatteryMultiblockRegistry {
     private static void validateAndStore(Level level, BatteryPartCollection parts) {
         try {
             BatteryMultiblock multiblock = BatteryMultiblockValidator.validate(level, parts);
-            multiblock.assemble();
+            multiblock.assemble(level);
             for (BlockPos partPos : parts.positions()) {
                 dimensionMap(level).put(partPos, multiblock);
             }
@@ -72,7 +72,7 @@ public final class BatteryMultiblockRegistry {
             return;
         }
 
-        multiblock.disassemble();
+        multiblock.disassemble(level);
         for (BlockPos partPos : multiblock.parts().positions()) {
             dimensionMap(level).remove(partPos);
         }

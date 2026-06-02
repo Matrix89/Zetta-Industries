@@ -1,7 +1,22 @@
 {
   "variants": {
-    "": {
+    "side=casing_metadata_base": {
       "model": "zettaindustries:block/batterywall"
+    },
+    "side=casing_corner": {
+      "model": "zettaindustries:block/batterywall_corner"
+    },
+    "side=casing_eastwest": {
+      "model": "zettaindustries:block/batterywall_eastwest"
+    },
+    "side=casing_northsouth": {
+      "model": "zettaindustries:block/batterywall_northsouth"
+    },
+    "side=casing_vertical": {
+      "model": "zettaindustries:block/batterywall_vertical"
+    },
+    "side=casing_center": {
+      "model": "zettaindustries:block/batterywall_center"
     }
   }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "zettaindustries:block/batteryglass",
+  "textures": {
+    "all": "zettaindustries:block/battery/bb_glass_6"
+  }
+}
