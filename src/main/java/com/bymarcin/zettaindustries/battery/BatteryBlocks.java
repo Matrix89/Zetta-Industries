@@ -65,7 +65,7 @@ public final class BatteryBlocks {
     public static final DeferredBlock<SulfurBlock> SULFUR_BLOCK = BLOCKS.registerBlock(
             "sulfurblock",
             SulfurBlock::new,
-            BlockBehaviour.Properties.of().strength(3.0F, 6.0F).sound(SoundType.STONE)
+            BlockBehaviour.Properties.of().strength(3.0F, 6.0F).sound(SoundType.STONE).randomTicks()
     );
 
     public static final DeferredBlock<LiquidBlock> SULFUROUS_ACID = BLOCKS.registerBlock(
