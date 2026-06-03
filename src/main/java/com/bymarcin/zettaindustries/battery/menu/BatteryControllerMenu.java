@@ -41,6 +41,17 @@ public class BatteryControllerMenu extends AbstractContainerMenu {
         return combine(storedLow.get(), storedHigh.get());
     }
 
+    public BlockPos getControllerPos() {
+        return pos;
+    }
+
+    public void setEnergyValues(long storedEnergy, long capacity) {
+        storedLow.set((int) storedEnergy);
+        storedHigh.set((int) (storedEnergy >>> 32));
+        capacityLow.set((int) capacity);
+        capacityHigh.set((int) (capacity >>> 32));
+    }
+
     public long getCapacity() {
         return combine(capacityLow.get(), capacityHigh.get());
     }

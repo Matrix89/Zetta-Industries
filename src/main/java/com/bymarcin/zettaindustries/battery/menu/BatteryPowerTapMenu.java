@@ -49,6 +49,11 @@ public class BatteryPowerTapMenu extends AbstractContainerMenu {
         this.transferCurrent.set(transferCurrent);
     }
 
+    public void setTransferValues(int transferCurrent, int transferMax) {
+        this.transferCurrent.set(transferCurrent);
+        this.transferMax.set(transferMax);
+    }
+
     public int getTransferMax() {
         return transferMax.get();
     }

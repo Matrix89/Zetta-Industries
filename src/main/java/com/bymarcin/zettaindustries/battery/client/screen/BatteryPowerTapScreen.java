@@ -2,7 +2,7 @@ package com.bymarcin.zettaindustries.battery.client.screen;
 
 import com.bymarcin.zettaindustries.ZettaIndustries;
 import com.bymarcin.zettaindustries.battery.menu.BatteryPowerTapMenu;
-import com.bymarcin.zettaindustries.battery.network.PowerTapSettingsPayload;
+import com.bymarcin.zettaindustries.battery.network.SetPowerTapPayload;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -83,7 +83,7 @@ public class BatteryPowerTapScreen extends AbstractContainerScreen<BatteryPowerT
         menu.setLabel(newLabel);
         int clampedTransfer = Math.max(0, Math.min(transfer, menu.getTransferMax()));
         menu.setTransferCurrent(clampedTransfer);
-        PacketDistributor.sendToServer(new PowerTapSettingsPayload(menu.getPowerTapPos(), clampedTransfer, newLabel));
+        PacketDistributor.sendToServer(new SetPowerTapPayload(menu.getPowerTapPos(), clampedTransfer, newLabel));
     }
 
     private static String stepLabel(int step) {

@@ -10,6 +10,7 @@ import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartPosition;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartRole;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPowerTapBlockEntity;
+import com.bymarcin.zettaindustries.battery.network.BatteryPayloads;
 import java.util.Comparator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -87,8 +88,11 @@ public final class BatteryMultiblock {
             }
         }
 
-        if (controller.shouldRunFourTickUpdate() && controller.updateCachedRedstoneSignal()) {
-            notifyComputerPortNeighbors(level);
+        if (controller.shouldRunFourTickUpdate()) {
+            BatteryPayloads.sendEnergyUpdateToOpenMenus(level.getServer(), controller);
+            if (controller.updateCachedRedstoneSignal()) {
+                notifyComputerPortNeighbors(level);
+            }
         }
         controller.finishEnergyTick();
     }

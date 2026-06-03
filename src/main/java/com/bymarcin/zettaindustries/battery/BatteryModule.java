@@ -3,7 +3,7 @@ package com.bymarcin.zettaindustries.battery;
 import com.bymarcin.zettaindustries.ZettaIndustries;
 import com.bymarcin.zettaindustries.battery.client.screen.BatteryControllerScreen;
 import com.bymarcin.zettaindustries.battery.client.screen.BatteryPowerTapScreen;
-import com.bymarcin.zettaindustries.battery.network.PowerTapSettingsPayload;
+import com.bymarcin.zettaindustries.battery.network.BatteryPayloads;
 import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -18,7 +18,6 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class BatteryModule {
     private BatteryModule() {
@@ -62,8 +61,7 @@ public final class BatteryModule {
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
-        registrar.playToServer(PowerTapSettingsPayload.TYPE, PowerTapSettingsPayload.STREAM_CODEC, PowerTapSettingsPayload::handle);
+        BatteryPayloads.register(event);
     }
 
     private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
