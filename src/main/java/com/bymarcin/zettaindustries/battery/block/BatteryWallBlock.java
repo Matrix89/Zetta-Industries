@@ -2,11 +2,16 @@ package com.bymarcin.zettaindustries.battery.block;
 
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryWallBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 public class BatteryWallBlock extends BatteryPartBlock {
@@ -26,6 +31,25 @@ public class BatteryWallBlock extends BatteryPartBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BatteryWallBlockEntity(pos, state);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!(level.getBlockEntity(pos) instanceof BatteryWallBlockEntity wall)) {
+            return InteractionResult.PASS;
+        }
+
+        if (!level.isClientSide) {
+            String validationError = wall.getLastValidationError();
+            if (validationError != null && !validationError.isBlank()) {
+                player.sendSystemMessage(Component.literal(validationError));
+            } else if (wall.isAssembled()) {
+                player.sendSystemMessage(Component.literal("Block is connected to a battery."));
+            } else {
+                player.sendSystemMessage(Component.literal("Block is not connected to a battery..."));
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     public enum CasingShape implements StringRepresentable {
