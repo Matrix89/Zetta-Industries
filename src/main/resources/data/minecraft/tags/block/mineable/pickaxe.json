@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "zettaindustries:batterywall",
+    "zettaindustries:batterypowertap",
+    "zettaindustries:batteryglass",
+    "zettaindustries:batteryelectrode",
+    "zettaindustries:batterycontroller",
+    "zettaindustries:batterycomputerport",
+    "zettaindustries:blockgraphite",
+    "zettaindustries:sulfurblock"
+  ]
+}

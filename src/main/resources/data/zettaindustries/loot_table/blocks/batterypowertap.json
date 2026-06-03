@@ -1,12 +1,17 @@
 {
+  "type": "minecraft:block",
   "pools": [
     {
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "zettaindustries:block/batterypowertap",
-          "weight": 1
+          "name": "zettaindustries:batterypowertap"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
         }
       ]
     }

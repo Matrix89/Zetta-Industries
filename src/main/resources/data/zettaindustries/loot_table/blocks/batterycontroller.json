@@ -1,12 +1,17 @@
 {
+  "type": "minecraft:block",
   "pools": [
     {
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "zettaindustries:block/batterycontroller",
-          "weight": 1
+          "name": "zettaindustries:batterycontroller"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
         }
       ]
     }

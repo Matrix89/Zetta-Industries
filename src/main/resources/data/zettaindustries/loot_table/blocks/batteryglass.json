@@ -1,12 +1,17 @@
 {
+  "type": "minecraft:block",
   "pools": [
     {
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "zettaindustries:block/batteryglass",
-          "weight": 1
+          "name": "zettaindustries:batteryglass"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
         }
       ]
     }

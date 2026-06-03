@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "L": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "R": {
+      "item": "minecraft:repeater"
+    },
+    "T": {
+      "item": "minecraft:redstone_block"
+    },
+    "X": {
+      "item": "zettaindustries:batterywall"
+    }
+  },
+  "pattern": [
+    "CLR",
+    "XTX",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "zettaindustries:batterycontroller"
+  }
+}

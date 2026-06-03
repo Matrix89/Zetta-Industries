@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "all": "zettaindustries:block/battery/bb_horizontal"
+    "down": "zettaindustries:block/battery/bb_vertical",
+    "up": "zettaindustries:block/battery/bb_vertical",
+    "north": "zettaindustries:block/battery/bb_horizontal",
+    "east": "zettaindustries:block/battery/bb_horizontal",
+    "south": "zettaindustries:block/battery/bb_horizontal",
+    "west": "zettaindustries:block/battery/bb_horizontal",
+    "particle": "zettaindustries:block/battery/bb_horizontal"
   }
 }
