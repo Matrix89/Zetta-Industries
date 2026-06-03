@@ -101,8 +101,18 @@ public class BatteryPowerTapBlockEntity extends BatteryPartBlockEntity {
         setChanged();
     }
 
+    @Nullable
     public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
-        return energyStorage;
+        return controller() == null ? null : energyStorage;
+    }
+
+    @Override
+    public void setAssembled(boolean assembled) {
+        boolean wasAssembled = isAssembled();
+        super.setAssembled(assembled);
+        if (wasAssembled != assembled) {
+            invalidateCapabilities();
+        }
     }
 
     private boolean acceptsEnergyIntoBattery(BlockState state) {

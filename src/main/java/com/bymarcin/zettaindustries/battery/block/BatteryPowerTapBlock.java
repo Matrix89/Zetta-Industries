@@ -53,6 +53,7 @@ public class BatteryPowerTapBlock extends BatteryPartBlock {
             if (!level.isClientSide) {
                 int nextMode = state.getValue(IO) == INPUT ? OUTPUT : INPUT;
                 level.setBlock(pos, state.setValue(IO, nextMode), Block.UPDATE_CLIENTS);
+                powerTap.invalidateCapabilities();
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

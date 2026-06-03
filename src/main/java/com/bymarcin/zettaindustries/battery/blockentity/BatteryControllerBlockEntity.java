@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class BatteryControllerBlockEntity extends BatteryPartBlockEntity {
     private final BatteryStorage storage = new BatteryStorage(this::setChanged);
+    private long tickBalance;
+    private long lastTickBalance;
 
     public BatteryControllerBlockEntity(BlockPos pos, BlockState state) {
         super(BatteryBlockEntities.BATTERY_CONTROLLER.get(), pos, state, BatteryPartRole.CONTROLLER);
@@ -35,11 +37,42 @@ public class BatteryControllerBlockEntity extends BatteryPartBlockEntity {
     }
 
     public int receiveEnergy(int maxReceive, int transferLimit, boolean simulate) {
-        return storage.receiveEnergy(Math.min(maxReceive, transferLimit), simulate);
+        int received = storage.receiveEnergy(Math.min(maxReceive, transferLimit), simulate);
+        if (received > 0 && !simulate) {
+            recordTickBalance(received);
+        }
+        return received;
     }
 
     public int extractEnergy(int maxExtract, int transferLimit, boolean simulate) {
-        return storage.extractEnergy(Math.min(maxExtract, transferLimit), simulate);
+        int extracted = storage.extractEnergy(Math.min(maxExtract, transferLimit), simulate);
+        if (extracted > 0 && !simulate) {
+            recordTickBalance(-extracted);
+        }
+        return extracted;
+    }
+
+    public long getTickBalance() {
+        return tickBalance;
+    }
+
+    public long getLastTickBalance() {
+        return lastTickBalance;
+    }
+
+    public void finishEnergyTick() {
+        if (lastTickBalance == tickBalance && tickBalance == 0L) {
+            return;
+        }
+
+        lastTickBalance = tickBalance;
+        tickBalance = 0L;
+        setChanged();
+    }
+
+    private void recordTickBalance(long amount) {
+        tickBalance += amount;
+        setChanged();
     }
 
     public int getEnergyStoredForCapability() {
