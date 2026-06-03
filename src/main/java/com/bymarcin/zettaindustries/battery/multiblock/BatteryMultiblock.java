@@ -2,7 +2,6 @@ package com.bymarcin.zettaindustries.battery.multiblock;
 
 import com.bymarcin.zettaindustries.battery.BatteryElectrolytes;
 import com.bymarcin.zettaindustries.battery.block.BatteryControllerBlock;
-import com.bymarcin.zettaindustries.battery.block.BatteryGlassBlock;
 import com.bymarcin.zettaindustries.battery.block.BatteryWallBlock;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryComputerPortBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryControllerBlockEntity;
@@ -100,8 +99,6 @@ public final class BatteryMultiblock {
     private void updateAssembledVisual(Level level, BatteryPartBlockEntity part) {
         if (part.getRole() == BatteryPartRole.CONTROLLER) {
             setBlockState(level, part, part.getBlockState().setValue(BatteryControllerBlock.ON_OFF, true));
-        } else if (part.getRole() == BatteryPartRole.GLASS) {
-            setBlockState(level, part, part.getBlockState().setValue(BatteryGlassBlock.CONNECTIONS, glassConnections(part.getBlockPos())));
         } else if (part.getRole() == BatteryPartRole.WALL) {
             setBlockState(level, part, part.getBlockState().setValue(BatteryWallBlock.SIDE, wallShape(part.getBlockPos())));
         }
@@ -110,8 +107,6 @@ public final class BatteryMultiblock {
     private void updateDisassembledVisual(Level level, BatteryPartBlockEntity part) {
         if (part.getRole() == BatteryPartRole.CONTROLLER) {
             setBlockState(level, part, part.getBlockState().setValue(BatteryControllerBlock.ON_OFF, false));
-        } else if (part.getRole() == BatteryPartRole.GLASS) {
-            setBlockState(level, part, part.getBlockState().setValue(BatteryGlassBlock.CONNECTIONS, 0));
         } else if (part.getRole() == BatteryPartRole.WALL) {
             setBlockState(level, part, part.getBlockState().setValue(BatteryWallBlock.SIDE, BatteryWallBlock.CasingShape.CASING_METADATA_BASE));
         }
@@ -148,33 +143,6 @@ public final class BatteryMultiblock {
                 }
             }
         }
-    }
-
-    private int glassConnections(BlockPos pos) {
-        Direction firstNegative = Direction.WEST;
-        Direction firstPositive = Direction.EAST;
-        Direction secondNegative = Direction.DOWN;
-        Direction secondPositive = Direction.UP;
-
-        if (pos.getX() == bounds.min().getX() || pos.getX() == bounds.max().getX()) {
-            firstNegative = Direction.NORTH;
-            firstPositive = Direction.SOUTH;
-        } else if (pos.getY() == bounds.max().getY()) {
-            secondNegative = Direction.NORTH;
-            secondPositive = Direction.SOUTH;
-        }
-
-        int connections = 0;
-        connections |= glassConnectionBit(pos, firstNegative, 1);
-        connections |= glassConnectionBit(pos, firstPositive, 2);
-        connections |= glassConnectionBit(pos, secondNegative, 8);
-        connections |= glassConnectionBit(pos, secondPositive, 4);
-        return connections;
-    }
-
-    private int glassConnectionBit(BlockPos pos, Direction direction, int bit) {
-        BatteryPartBlockEntity neighbor = parts.get(pos.relative(direction));
-        return neighbor != null && neighbor.getRole() == BatteryPartRole.GLASS ? bit : 0;
     }
 
     private BatteryWallBlock.CasingShape wallShape(BlockPos pos) {

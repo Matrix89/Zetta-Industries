@@ -1,7 +1,24 @@
 {
   "parent": "minecraft:block/cube_all",
+  "loader": "zettaindustries:battery_glass_connected",
   "textures": {
-    "all": "zettaindustries:block/battery/bb_glass_0"
+    "all": "zettaindustries:block/battery/bb_glass_0",
+    "glass_0": "zettaindustries:block/battery/bb_glass_0",
+    "glass_1": "zettaindustries:block/battery/bb_glass_1",
+    "glass_2": "zettaindustries:block/battery/bb_glass_2",
+    "glass_3": "zettaindustries:block/battery/bb_glass_3",
+    "glass_4": "zettaindustries:block/battery/bb_glass_4",
+    "glass_5": "zettaindustries:block/battery/bb_glass_5",
+    "glass_6": "zettaindustries:block/battery/bb_glass_6",
+    "glass_7": "zettaindustries:block/battery/bb_glass_7",
+    "glass_8": "zettaindustries:block/battery/bb_glass_8",
+    "glass_9": "zettaindustries:block/battery/bb_glass_9",
+    "glass_10": "zettaindustries:block/battery/bb_glass_10",
+    "glass_11": "zettaindustries:block/battery/bb_glass_11",
+    "glass_12": "zettaindustries:block/battery/bb_glass_12",
+    "glass_13": "zettaindustries:block/battery/bb_glass_13",
+    "glass_14": "zettaindustries:block/battery/bb_glass_14",
+    "glass_15": "zettaindustries:block/battery/bb_glass_15"
   },
   "render_type": "minecraft:cutout"
 }
