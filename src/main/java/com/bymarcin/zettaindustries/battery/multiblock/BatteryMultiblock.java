@@ -136,7 +136,12 @@ public final class BatteryMultiblock {
     private void notifyComputerPortNeighbors(Level level) {
         for (BatteryPartBlockEntity part : parts.blockEntities()) {
             if (part instanceof BatteryComputerPortBlockEntity) {
-                level.updateNeighborsAt(part.getBlockPos(), part.getBlockState().getBlock());
+                BlockPos pos = part.getBlockPos();
+                Block block = part.getBlockState().getBlock();
+                level.updateNeighborsAt(pos, block);
+                for (Direction direction : Direction.Plane.HORIZONTAL) {
+                    level.updateNeighborsAt(pos.relative(direction), block);
+                }
             }
         }
     }
