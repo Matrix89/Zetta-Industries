@@ -70,10 +70,16 @@ public final class BatteryMultiblock {
     }
 
     public void disassemble(Level level) {
+        disassemble(level, null);
+    }
+
+    public void disassemble(Level level, BlockPos removedPos) {
         assembled = false;
         for (BatteryPartBlockEntity part : parts.blockEntities()) {
             part.setAssembled(false);
-            updateDisassembledVisual(level, part);
+            if (!part.getBlockPos().equals(removedPos)) {
+                updateDisassembledVisual(level, part);
+            }
         }
     }
 

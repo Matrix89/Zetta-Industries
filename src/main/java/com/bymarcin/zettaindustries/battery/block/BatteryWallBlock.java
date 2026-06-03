@@ -35,6 +35,10 @@ public class BatteryWallBlock extends BatteryPartBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!player.isShiftKeyDown()) {
+            return InteractionResult.PASS;
+        }
+
         if (!(level.getBlockEntity(pos) instanceof BatteryWallBlockEntity wall)) {
             return InteractionResult.PASS;
         }

@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import org.jetbrains.annotations.Nullable;
 
 public final class BatteryMultiblockRegistry {
     private static final Map<ResourceKey<Level>, Map<BlockPos, BatteryMultiblock>> MULTIBLOCKS_BY_DIMENSION = new HashMap<>();
@@ -23,6 +24,14 @@ public final class BatteryMultiblockRegistry {
     }
 
     public static void markDirtyAround(Level level, BlockPos pos) {
+        markDirtyAround(level, pos, null);
+    }
+
+    public static void markDirtyAroundRemoval(Level level, BlockPos pos) {
+        markDirtyAround(level, pos, pos);
+    }
+
+    private static void markDirtyAround(Level level, BlockPos pos, @Nullable BlockPos removedPos) {
         if (level.isClientSide()) {
             return;
         }
@@ -34,7 +43,7 @@ public final class BatteryMultiblockRegistry {
         }
 
         for (BlockPos start : starts) {
-            disassembleAt(level, start);
+            disassembleAt(level, start, removedPos);
         }
 
         Set<BlockPos> processed = new HashSet<>();
@@ -66,13 +75,13 @@ public final class BatteryMultiblockRegistry {
         }
     }
 
-    private static void disassembleAt(Level level, BlockPos pos) {
+    private static void disassembleAt(Level level, BlockPos pos, @Nullable BlockPos removedPos) {
         BatteryMultiblock multiblock = dimensionMap(level).remove(pos);
         if (multiblock == null) {
             return;
         }
 
-        multiblock.disassemble(level);
+        multiblock.disassemble(level, removedPos);
         for (BlockPos partPos : multiblock.parts().positions()) {
             dimensionMap(level).remove(partPos);
         }

@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 public class BatteryPowerTapScreen extends AbstractContainerScreen<BatteryPowerTapMenu> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
@@ -40,6 +41,22 @@ public class BatteryPowerTapScreen extends AbstractContainerScreen<BatteryPowerT
             addTransferButton(x, topPos + 30, width, "+" + stepLabel(STEPS[i]), STEPS[i]);
             addTransferButton(x, topPos + 84, width, "-" + stepLabel(STEPS[i]), -STEPS[i]);
         }
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (label != null && label.isFocused()) {
+            return label.keyPressed(keyCode, scanCode, modifiers) || keyCode != GLFW.GLFW_KEY_ESCAPE;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char codePoint, int modifiers) {
+        if (label != null && label.isFocused()) {
+            return label.charTyped(codePoint, modifiers);
+        }
+        return super.charTyped(codePoint, modifiers);
     }
 
     @Override

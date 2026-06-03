@@ -24,7 +24,7 @@ public abstract class BatteryPartBlock extends Block implements EntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         super.onRemove(state, level, pos, newState, movedByPiston);
         if (!state.is(newState.getBlock())) {
-            BatteryMultiblockRegistry.markDirtyAround(level, pos);
+            BatteryMultiblockRegistry.markDirtyAroundRemoval(level, pos);
         }
     }
 }
