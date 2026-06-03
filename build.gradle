@@ -15,6 +15,13 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
+    maven {
+        url = 'https://maven.squiddev.cc'
+        content {
+            includeGroup 'cc.tweaked'
+        }
+    }
+
     exclusiveContent {
         forRepository {
             maven {
@@ -70,6 +77,9 @@ configurations {
 }
 
 dependencies {
+    compileOnly 'cc.tweaked:cc-tweaked-1.21.1-core-api:1.119.0'
+    compileOnly 'cc.tweaked:cc-tweaked-1.21.1-forge-api:1.119.0'
+    localRuntime 'cc.tweaked:cc-tweaked-1.21.1-forge:1.119.0'
     implementation 'curse.maven:immersive-engineering-231951:6733669'
     implementation 'curse.maven:jei-238222:7420587'
 }

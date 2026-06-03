@@ -1,8 +1,10 @@
 package com.bymarcin.zettaindustries.battery;
 
 import com.bymarcin.zettaindustries.ZettaIndustries;
+import com.bymarcin.zettaindustries.battery.compat.computercraft.BatteryComputerCraftIntegration;
 import com.bymarcin.zettaindustries.battery.network.BatteryPayloads;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
@@ -46,6 +48,9 @@ public final class BatteryModule {
                 BatteryBlockEntities.BATTERY_POWER_TAP.get(),
                 (powerTap, side) -> powerTap.getEnergyStorage(side)
         );
+        if (ModList.get().isLoaded("computercraft")) {
+            BatteryComputerCraftIntegration.registerCapabilities(event);
+        }
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {

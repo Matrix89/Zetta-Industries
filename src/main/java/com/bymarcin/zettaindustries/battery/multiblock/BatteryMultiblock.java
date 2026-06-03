@@ -11,6 +11,7 @@ import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartRole;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPowerTapBlockEntity;
 import com.bymarcin.zettaindustries.battery.network.BatteryPayloads;
 import java.util.Comparator;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -130,6 +131,16 @@ public final class BatteryMultiblock {
             }
         }
         throw new IllegalStateException("Assembled Big Battery has no controller");
+    }
+
+    public List<BatteryPowerTapBlockEntity> powerTaps() {
+        return parts.blockEntities().stream()
+                .filter(BatteryPowerTapBlockEntity.class::isInstance)
+                .map(BatteryPowerTapBlockEntity.class::cast)
+                .sorted(Comparator.comparingInt((BatteryPowerTapBlockEntity tap) -> tap.getBlockPos().getX())
+                        .thenComparingInt(tap -> tap.getBlockPos().getY())
+                        .thenComparingInt(tap -> tap.getBlockPos().getZ()))
+                .toList();
     }
 
     private void notifyComputerPortNeighbors(Level level) {

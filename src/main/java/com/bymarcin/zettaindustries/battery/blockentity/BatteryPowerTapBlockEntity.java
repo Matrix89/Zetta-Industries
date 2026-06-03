@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
@@ -88,6 +89,14 @@ public class BatteryPowerTapBlockEntity extends BatteryPartBlockEntity {
         setChanged();
     }
 
+    public void setInputMode() {
+        setMode(BatteryPowerTapBlock.INPUT);
+    }
+
+    public void setOutputMode() {
+        setMode(BatteryPowerTapBlock.OUTPUT);
+    }
+
     public String getLabel() {
         return label;
     }
@@ -117,6 +126,16 @@ public class BatteryPowerTapBlockEntity extends BatteryPartBlockEntity {
 
     private boolean acceptsEnergyIntoBattery(BlockState state) {
         return state.getValue(BatteryPowerTapBlock.IO) == BatteryPowerTapBlock.INPUT;
+    }
+
+    private void setMode(int mode) {
+        if (level == null || getBlockState().getValue(BatteryPowerTapBlock.IO) == mode) {
+            return;
+        }
+
+        level.setBlock(getBlockPos(), getBlockState().setValue(BatteryPowerTapBlock.IO, mode), Block.UPDATE_CLIENTS);
+        invalidateCapabilities();
+        setChanged();
     }
 
     @Nullable
