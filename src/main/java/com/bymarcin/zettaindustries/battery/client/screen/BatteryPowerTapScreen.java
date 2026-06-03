@@ -46,6 +46,16 @@ public class BatteryPowerTapScreen extends AbstractContainerScreen<BatteryPowerT
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (label != null && label.isFocused()) {
+            if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
+                sendUpdate(menu.getTransferCurrent());
+                label.setFocused(false);
+                return true;
+            }
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                sendUpdate(menu.getTransferCurrent());
+                onClose();
+                return true;
+            }
             return label.keyPressed(keyCode, scanCode, modifiers) || keyCode != GLFW.GLFW_KEY_ESCAPE;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
