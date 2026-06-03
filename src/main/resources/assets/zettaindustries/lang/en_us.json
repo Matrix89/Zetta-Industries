@@ -10,6 +10,8 @@
   "block.zettaindustries.sulfurblock": "Block of Sulfur",
   "block.zettaindustries.sulfurousacid": "Sulfurous Acid",
   "item.zettaindustries.sulfurousacid_bucket": "Bucket of Sulfurous Acid",
+  "container.zettaindustries.batterycontroller": "Big Battery",
+  "container.zettaindustries.batterypowertap": "Battery Power Tap",
   "tooltip.zettaindustries.validfor": "Valid for:",
   "tooltip.zettaindustries.sides": "Sides",
   "tooltip.zettaindustries.bottom": "Bottom",

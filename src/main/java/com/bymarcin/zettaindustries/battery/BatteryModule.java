@@ -1,6 +1,9 @@
 package com.bymarcin.zettaindustries.battery;
 
 import com.bymarcin.zettaindustries.ZettaIndustries;
+import com.bymarcin.zettaindustries.battery.client.screen.BatteryControllerScreen;
+import com.bymarcin.zettaindustries.battery.client.screen.BatteryPowerTapScreen;
+import com.bymarcin.zettaindustries.battery.network.PowerTapSettingsPayload;
 import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -12,7 +15,10 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class BatteryModule {
     private BatteryModule() {
@@ -23,13 +29,16 @@ public final class BatteryModule {
         BatteryBlocks.BLOCKS.register(modBus);
         BatteryItems.ITEMS.register(modBus);
         BatteryBlockEntities.BLOCK_ENTITY_TYPES.register(modBus);
+        BatteryMenus.MENU_TYPES.register(modBus);
         BatteryFluids.FLUID_TYPES.register(modBus);
         BatteryFluids.FLUIDS.register(modBus);
         modBus.addListener(BatteryModule::onConfigLoaded);
         modBus.addListener(BatteryModule::onConfigReloaded);
         modBus.addListener(BatteryModule::registerCapabilities);
+        modBus.addListener(BatteryModule::registerPayloads);
         modBus.addListener(BatteryModule::registerClientExtensions);
         modBus.addListener(BatteryModule::registerItemColors);
+        modBus.addListener(BatteryModule::registerMenuScreens);
     }
 
     private static void onConfigLoaded(ModConfigEvent.Loading event) {
@@ -50,6 +59,11 @@ public final class BatteryModule {
                 BatteryBlockEntities.BATTERY_POWER_TAP.get(),
                 (powerTap, side) -> powerTap.getEnergyStorage(side)
         );
+    }
+
+    private static void registerPayloads(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToServer(PowerTapSettingsPayload.TYPE, PowerTapSettingsPayload.STREAM_CODEC, PowerTapSettingsPayload::handle);
     }
 
     private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
@@ -77,5 +91,10 @@ public final class BatteryModule {
                     .orElse(0xFFFFFFFF);
         };
         event.getItemColors().register(color, BatteryItems.SULFUROUS_ACID_BUCKET.get());
+    }
+
+    private static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(BatteryMenus.BATTERY_CONTROLLER.get(), BatteryControllerScreen::new);
+        event.register(BatteryMenus.BATTERY_POWER_TAP.get(), BatteryPowerTapScreen::new);
     }
 }

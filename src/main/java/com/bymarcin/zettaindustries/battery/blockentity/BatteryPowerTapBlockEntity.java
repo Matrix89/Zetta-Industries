@@ -144,7 +144,8 @@ public class BatteryPowerTapBlockEntity extends BatteryPartBlockEntity {
             if (controller == null || !acceptsEnergyIntoBattery(getBlockState())) {
                 return 0;
             }
-            return controller.receiveEnergy(toReceive, transferCurrent, simulate);
+            int received = controller.receiveEnergy(toReceive, transferCurrent, simulate);
+            return received;
         }
 
         @Override
@@ -153,7 +154,8 @@ public class BatteryPowerTapBlockEntity extends BatteryPartBlockEntity {
             if (controller == null || acceptsEnergyIntoBattery(getBlockState())) {
                 return 0;
             }
-            return controller.extractEnergy(toExtract, transferCurrent, simulate);
+            int extracted = controller.extractEnergy(toExtract, transferCurrent, simulate);
+            return extracted;
         }
 
         @Override

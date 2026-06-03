@@ -1,5 +1,6 @@
 package com.bymarcin.zettaindustries.battery.blockentity;
 
+import com.bymarcin.zettaindustries.battery.multiblock.BatteryMultiblockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -61,6 +62,14 @@ public abstract class BatteryPartBlockEntity extends BlockEntity {
 
         this.lastValidationError = null;
         setChanged();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide()) {
+            BatteryMultiblockRegistry.markDirtyAround(level, worldPosition);
+        }
     }
 
     @Override
