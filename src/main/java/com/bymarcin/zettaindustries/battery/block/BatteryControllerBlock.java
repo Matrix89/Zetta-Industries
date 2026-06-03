@@ -1,5 +1,6 @@
 package com.bymarcin.zettaindustries.battery.block;
 
+import com.bymarcin.zettaindustries.battery.BatteryBlockEntities;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryControllerBlockEntity;
 import com.bymarcin.zettaindustries.battery.menu.BatteryControllerMenu;
 import net.minecraft.core.BlockPos;
@@ -12,6 +13,8 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,6 +39,20 @@ public class BatteryControllerBlock extends BatteryPartBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BatteryControllerBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide || type != BatteryBlockEntities.BATTERY_CONTROLLER.get()) {
+            return null;
+        }
+        return (tickerLevel, pos, tickerState, blockEntity) -> BatteryControllerBlockEntity.serverTick(
+                tickerLevel,
+                pos,
+                tickerState,
+                (BatteryControllerBlockEntity) blockEntity
+        );
     }
 
     @Override

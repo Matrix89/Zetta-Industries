@@ -2,18 +2,32 @@ package com.bymarcin.zettaindustries.battery.blockentity;
 
 import com.bymarcin.zettaindustries.battery.BatteryBlockEntities;
 import com.bymarcin.zettaindustries.battery.BatteryStorage;
+import com.bymarcin.zettaindustries.battery.multiblock.BatteryMultiblock;
+import com.bymarcin.zettaindustries.battery.multiblock.BatteryMultiblockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BatteryControllerBlockEntity extends BatteryPartBlockEntity {
     private final BatteryStorage storage = new BatteryStorage(this::setChanged);
     private long tickBalance;
     private long lastTickBalance;
+    private int tickCounter;
+    private int cachedRedstoneSignal;
 
     public BatteryControllerBlockEntity(BlockPos pos, BlockState state) {
         super(BatteryBlockEntities.BATTERY_CONTROLLER.get(), pos, state, BatteryPartRole.CONTROLLER);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, BatteryControllerBlockEntity controller) {
+        BatteryMultiblock multiblock = BatteryMultiblockRegistry.get(level, pos);
+        if (multiblock == null || !multiblock.isAssembled() || multiblock.controller() != controller) {
+            return;
+        }
+
+        multiblock.serverTick(level, controller);
     }
 
     public long getCapacity() {
@@ -60,6 +74,26 @@ public class BatteryControllerBlockEntity extends BatteryPartBlockEntity {
         return lastTickBalance;
     }
 
+    public int getRedstoneSignal() {
+        return calculateRedstoneSignal();
+    }
+
+    public boolean shouldRunFourTickUpdate() {
+        tickCounter = (tickCounter + 1) % 4;
+        return tickCounter == 0;
+    }
+
+    public boolean updateCachedRedstoneSignal() {
+        int signal = calculateRedstoneSignal();
+        if (cachedRedstoneSignal == signal) {
+            return false;
+        }
+
+        cachedRedstoneSignal = signal;
+        setChanged();
+        return true;
+    }
+
     public void finishEnergyTick() {
         if (lastTickBalance == tickBalance && tickBalance == 0L) {
             return;
@@ -73,6 +107,16 @@ public class BatteryControllerBlockEntity extends BatteryPartBlockEntity {
     private void recordTickBalance(long amount) {
         tickBalance += amount;
         setChanged();
+    }
+
+    private int calculateRedstoneSignal() {
+        long capacity = getCapacity();
+        if (capacity <= 0L || getStoredEnergy() <= 0L) {
+            return 0;
+        }
+
+        int signal = (int) Math.round((double) getStoredEnergy() / capacity * 15.0D);
+        return Math.max(0, Math.min(15, signal));
     }
 
     public int getEnergyStoredForCapability() {

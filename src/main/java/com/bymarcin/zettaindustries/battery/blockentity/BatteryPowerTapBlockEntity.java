@@ -29,22 +29,22 @@ public class BatteryPowerTapBlockEntity extends BatteryPartBlockEntity {
         super(BatteryBlockEntities.BATTERY_POWER_TAP.get(), pos, state, BatteryPartRole.POWER_TAP);
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, BatteryPowerTapBlockEntity powerTap) {
-        if (!powerTap.isAssembled() || powerTap.acceptsEnergyIntoBattery(state)) {
+    public void pushEnergyToNeighbor(Level level) {
+        if (!isAssembled() || acceptsEnergyIntoBattery(getBlockState())) {
             return;
         }
 
-        IEnergyStorage neighbor = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos.above(), Direction.DOWN);
+        IEnergyStorage neighbor = level.getCapability(Capabilities.EnergyStorage.BLOCK, getBlockPos().above(), Direction.DOWN);
         if (neighbor == null) {
             return;
         }
 
-        BatteryControllerBlockEntity controller = powerTap.controller();
+        BatteryControllerBlockEntity controller = controller();
         if (controller == null) {
             return;
         }
 
-        int offered = Math.min(powerTap.transferCurrent, controller.getEnergyStoredForCapability());
+        int offered = Math.min(transferCurrent, controller.getEnergyStoredForCapability());
         int transferred = neighbor.receiveEnergy(offered, false);
         if (transferred > 0) {
             controller.extractEnergy(transferred, transferred, false);

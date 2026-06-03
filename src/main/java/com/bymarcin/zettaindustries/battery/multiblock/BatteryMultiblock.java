@@ -4,6 +4,7 @@ import com.bymarcin.zettaindustries.battery.BatteryElectrolytes;
 import com.bymarcin.zettaindustries.battery.block.BatteryControllerBlock;
 import com.bymarcin.zettaindustries.battery.block.BatteryGlassBlock;
 import com.bymarcin.zettaindustries.battery.block.BatteryWallBlock;
+import com.bymarcin.zettaindustries.battery.blockentity.BatteryComputerPortBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryControllerBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartPosition;
@@ -75,6 +76,23 @@ public final class BatteryMultiblock {
         }
     }
 
+    public void serverTick(Level level, BatteryControllerBlockEntity controller) {
+        if (level.isClientSide || !assembled) {
+            return;
+        }
+
+        for (BatteryPartBlockEntity part : parts.blockEntities()) {
+            if (part instanceof BatteryPowerTapBlockEntity powerTap) {
+                powerTap.pushEnergyToNeighbor(level);
+            }
+        }
+
+        if (controller.shouldRunFourTickUpdate() && controller.updateCachedRedstoneSignal()) {
+            notifyComputerPortNeighbors(level);
+        }
+        controller.finishEnergyTick();
+    }
+
     private void updateAssembledVisual(Level level, BatteryPartBlockEntity part) {
         if (part.getRole() == BatteryPartRole.CONTROLLER) {
             setBlockState(level, part, part.getBlockState().setValue(BatteryControllerBlock.ON_OFF, true));
@@ -113,6 +131,14 @@ public final class BatteryMultiblock {
             }
         }
         throw new IllegalStateException("Assembled Big Battery has no controller");
+    }
+
+    private void notifyComputerPortNeighbors(Level level) {
+        for (BatteryPartBlockEntity part : parts.blockEntities()) {
+            if (part instanceof BatteryComputerPortBlockEntity) {
+                level.updateNeighborsAt(part.getBlockPos(), part.getBlockState().getBlock());
+            }
+        }
     }
 
     private int glassConnections(BlockPos pos) {
