@@ -5,7 +5,6 @@ import com.bymarcin.zettaindustries.battery.blockentity.BatteryElectrodeBlockEnt
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartBlockEntity;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartPosition;
 import com.bymarcin.zettaindustries.battery.blockentity.BatteryPartRole;
-import com.bymarcin.zettaindustries.battery.blockentity.BatteryPowerTapBlockEntity;
 import java.util.ArrayDeque;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -100,7 +99,7 @@ public final class BatteryMultiblockValidator {
             throw new BatteryValidationException("BigBattery must have electrolyte");
         }
 
-        validateElectrodeColumns(level, bounds);
+        validateElectrodeColumns(parts);
         return new BatteryMultiblock(parts, bounds);
     }
 
@@ -137,15 +136,11 @@ public final class BatteryMultiblockValidator {
         throw new BatteryValidationException(format(pos, "Unrecognized block, not valid for the battery's interior"));
     }
 
-    private static void validateElectrodeColumns(Level level, BatteryBounds bounds) throws BatteryValidationException {
-        for (BlockPos mutablePos : BlockPos.betweenClosed(bounds.min(), bounds.max())) {
-            BlockPos pos = mutablePos.immutable();
-            if (!(partAt(level, pos) instanceof BatteryElectrodeBlockEntity)) {
-                continue;
-            }
-
-            BatteryPartBlockEntity above = partAt(level, pos.above());
-            if (!(above instanceof BatteryElectrodeBlockEntity) && !(above instanceof BatteryPowerTapBlockEntity)) {
+    private static void validateElectrodeColumns(BatteryPartCollection parts) throws BatteryValidationException {
+        for (BatteryElectrodeBlockEntity electrode : parts.electrodes()) {
+            BlockPos pos = electrode.getBlockPos();
+            BatteryPartBlockEntity above = parts.get(pos.above());
+            if (above == null || (above.getRole() != BatteryPartRole.ELECTRODE && above.getRole() != BatteryPartRole.POWER_TAP)) {
                 throw new BatteryValidationException(format(pos, "Electrode must be part of a vertical column that reaches a power tap"));
             }
         }

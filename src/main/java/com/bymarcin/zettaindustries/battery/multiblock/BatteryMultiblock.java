@@ -60,8 +60,10 @@ public final class BatteryMultiblock {
             part.clearLastValidationError();
             part.setAssembled(true);
             updateAssembledVisual(level, part);
-            if (!level.isClientSide && part instanceof BatteryPowerTapBlockEntity powerTap) {
-                powerTap.recalculateTransferMax(level);
+        }
+        if (!level.isClientSide) {
+            for (BatteryPowerTapBlockEntity powerTap : parts.powerTaps()) {
+                powerTap.recalculateTransferMax(level, parts);
             }
         }
         if (!level.isClientSide) {
@@ -88,10 +90,8 @@ public final class BatteryMultiblock {
             return;
         }
 
-        for (BatteryPartBlockEntity part : parts.blockEntities()) {
-            if (part instanceof BatteryPowerTapBlockEntity powerTap) {
-                powerTap.pushEnergyToNeighbor(level);
-            }
+        for (BatteryPowerTapBlockEntity powerTap : parts.powerTaps()) {
+            powerTap.pushEnergyToNeighbor(level);
         }
 
         if (controller.shouldRunFourTickUpdate()) {
@@ -131,33 +131,20 @@ public final class BatteryMultiblock {
     }
 
     public BatteryControllerBlockEntity controller() {
-        for (BatteryPartBlockEntity part : parts.blockEntities()) {
-            if (part instanceof BatteryControllerBlockEntity controller) {
-                return controller;
-            }
-        }
-        throw new IllegalStateException("Assembled Big Battery has no controller");
+        return parts.controller();
     }
 
     public List<BatteryPowerTapBlockEntity> powerTaps() {
-        return parts.blockEntities().stream()
-                .filter(BatteryPowerTapBlockEntity.class::isInstance)
-                .map(BatteryPowerTapBlockEntity.class::cast)
-                .sorted(Comparator.comparingInt((BatteryPowerTapBlockEntity tap) -> tap.getBlockPos().getX())
-                        .thenComparingInt(tap -> tap.getBlockPos().getY())
-                        .thenComparingInt(tap -> tap.getBlockPos().getZ()))
-                .toList();
+        return parts.powerTaps();
     }
 
     private void notifyComputerPortNeighbors(Level level) {
-        for (BatteryPartBlockEntity part : parts.blockEntities()) {
-            if (part instanceof BatteryComputerPortBlockEntity) {
-                BlockPos pos = part.getBlockPos();
-                Block block = part.getBlockState().getBlock();
-                level.updateNeighborsAt(pos, block);
-                for (Direction direction : Direction.Plane.HORIZONTAL) {
-                    level.updateNeighborsAt(pos.relative(direction), block);
-                }
+        for (BatteryComputerPortBlockEntity computerPort : parts.computerPorts()) {
+            BlockPos pos = computerPort.getBlockPos();
+            Block block = computerPort.getBlockState().getBlock();
+            level.updateNeighborsAt(pos, block);
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                level.updateNeighborsAt(pos.relative(direction), block);
             }
         }
     }

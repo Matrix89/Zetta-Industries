@@ -4,6 +4,7 @@ import com.bymarcin.zettaindustries.battery.BatteryConfig;
 import com.bymarcin.zettaindustries.battery.BatteryBlockEntities;
 import com.bymarcin.zettaindustries.battery.BatteryElectrolytes;
 import com.bymarcin.zettaindustries.battery.block.BatteryPowerTapBlock;
+import com.bymarcin.zettaindustries.battery.multiblock.BatteryPartCollection;
 import com.bymarcin.zettaindustries.battery.multiblock.BatteryMultiblock;
 import com.bymarcin.zettaindustries.battery.multiblock.BatteryMultiblockRegistry;
 import net.minecraft.core.BlockPos;
@@ -52,10 +53,10 @@ public class BatteryPowerTapBlockEntity extends BatteryPartBlockEntity {
         }
     }
 
-    public void recalculateTransferMax(Level level) {
+    public void recalculateTransferMax(Level level, BatteryPartCollection parts) {
         int transfer = 0;
         BlockPos checked = getBlockPos().below();
-        while (level.getBlockEntity(checked) instanceof BatteryElectrodeBlockEntity) {
+        while (parts.hasElectrode(checked)) {
             for (Direction direction : Direction.values()) {
                 if (direction == Direction.UP) {
                     continue;
